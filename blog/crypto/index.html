@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="ja" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-aigyjtjr><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>共通鍵暗号方式 | Scratchpad</title><link rel="canonical" href="https://krollo966.github.io/scratchpad/blog/crypto/"/><link rel="sitemap" href="/scratchpad/sitemap-index.xml"/><link href="https://krollo966.github.io/scratchpad/scratchpad/blog/rss.xml" rel="alternate" title="ブログ" type="application/rss+xml"/><link rel="shortcut icon" href="/scratchpad/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.43.1"/><meta property="og:title" content="共通鍵暗号方式"/><meta property="og:type" content="article"/><meta property="og:url" content="https://krollo966.github.io/scratchpad/blog/crypto/"/><meta property="og:locale" content="ja"/><meta property="og:description" content="公開鍵暗号方式の解説"/><meta property="og:site_name" content="Scratchpad"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="公開鍵暗号方式の解説"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","datePublished":"2026-12-15T00:00:00.000Z","headline":"共通鍵暗号方式","inLanguage":"ja","isPartOf":{"@id":"https://krollo966.github.io/scratchpad/blog/#blog","@type":"Blog","name":"ブログ","url":"https://krollo966.github.io/scratchpad/blog/"},"mainEntityOfPage":"https://krollo966.github.io/scratchpad/blog/crypto/","url":"https://krollo966.github.io/scratchpad/blog/crypto/","description":"公開鍵暗号方式の解説","keywords":["math"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ブログ","item":"https://krollo966.github.io/scratchpad/blog/"},{"@type":"ListItem","position":2,"name":"共通鍵暗号方式"}]}]}</script><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/scratchpad/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/scratchpad/_astro/middleware.Bzheuif9.css"><script type="module" src="/scratchpad/_astro/page.DmoeJbi3.js"></script></head><body data-astro-cid-aigyjtjr><a class="sl-skip-link" href="#_top" data-astro-cid-g5lhl6xm>コンテンツにスキップ</a><div class="page sl-flex" data-astro-cid-rnkuqvw4><header class="header" data-astro-cid-rnkuqvw4><div class="header" data-astro-cid-xedwxe6p><div class="title-wrapper sl-flex" data-astro-cid-xedwxe6p><a href="/scratchpad/" class="site-title sl-flex" data-astro-cid-fngwcuik><span translate="no" data-astro-cid-fngwcuik>Scratchpad</span></a></div><div class="sl-flex print:hidden" data-astro-cid-xedwxe6p><site-search data-translations="{&quot;placeholder&quot;:&quot;検索&quot;}" data-astro-cid-jdhiie3f="true"><button data-open-modal disabled aria-label="検索" aria-keyshortcuts="Control+K" data-astro-cid-jdhiie3f><svg data-astro-cid-jdhiie3f="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-jdhiie3f>検索</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-jdhiie3f><kbd data-astro-cid-jdhiie3f>Ctrl</kbd><kbd data-astro-cid-jdhiie3f>K</kbd></kbd></button><dialog style="padding: 0" aria-label="検索" data-astro-cid-jdhiie3f><div class="dialog-frame sl-flex" data-astro-cid-jdhiie3f><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-jdhiie3f>キャンセル</button><div class="search-container" data-astro-cid-jdhiie3f><div id="starlight__search" data-astro-cid-jdhiie3f></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/scratchpad/_astro/Search.astro_astro_type_script_index_0_lang.CAXS2yn_.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-xedwxe6p><div class="sl-flex social-icons" data-astro-cid-xedwxe6p><a href="https://github.com/withastro/starlight" rel="me" class="sl-flex" data-astro-cid-trc47mnf><span class="sr-only" data-astro-cid-trc47mnf>GitHub</span><svg data-astro-cid-trc47mnf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://krollo966.github.io/scratchpad/scratchpad/blog/rss.xml" rel="me" class="sl-flex" data-astro-cid-trc47mnf><span class="sr-only" data-astro-cid-trc47mnf>RSS</span><svg data-astro-cid-trc47mnf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M2.88 16.88a3 3 0 0 0 0 4.24 3 3 0 0 0 4.24 0 3 3 0 0 0-4.24-4.24Zm2.83 2.83a1 1 0 0 1-1.42-1.42 1 1 0 0 1 1.42 0 1 1 0 0 1 0 1.42ZM5 12a1 1 0 0 0 0 2 5 5 0 0 1 5 5 1 1 0 0 0 2 0 7 7 0 0 0-7-7Zm0-4a1 1 0 0 0 0 2 9 9 0 0 1 9 9 1 1 0 0 0 2 0 11.08 11.08 0 0 0-3.22-7.78A11.08 11.08 0 0 0 5 8Zm10.61.39A15.11 15.11 0 0 0 5 4a1 1 0 0 0 0 2 13 13 0 0 1 13 13 1 1 0 0 0 2 0 15.11 15.11 0 0 0-4.39-10.61Z"/></svg></a></div><div class="sl-blog-header-links" data-astro-cid-6zjlwd3k><a class="sl-blog-header-link" href="/scratchpad/blog/" data-astro-cid-6zjlwd3k>ブログ</a></div><starlight-theme-select data-astro-cid-rcmgilda="true"><label style="--sl-select-width: 6.25em" data-astro-cid-vdshmprh><span class="sr-only" data-astro-cid-vdshmprh>テーマの選択</span><span class="icon label-icon" data-astro-cid-vdshmprh><svg class="sl-theme-icon-dark" data-astro-cid-rcmgilda="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-rcmgilda="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-rcmgilda="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-vdshmprh><option value="dark" data-astro-cid-vdshmprh>ダーク</option><option value="light" data-astro-cid-vdshmprh>ライト</option><option value="auto" selected data-astro-cid-vdshmprh>自動</option></select><svg class="icon caret" data-astro-cid-vdshmprh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="メイン" data-astro-cid-rnkuqvw4><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-6onfhky4><svg class="open-menu" data-astro-cid-6onfhky4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-6onfhky4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-6onfhky4>メニュー</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-rnkuqvw4="true"><div class="sidebar-content sl-flex" data-astro-cid-rnkuqvw4><sl-sidebar-state-persist data-hash="13ditou" data-astro-cid-fsynwl54="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-qrqbqkl6><li data-astro-cid-qrqbqkl6><a href="/scratchpad/blog/" class="large" data-astro-cid-qrqbqkl6><span data-astro-cid-qrqbqkl6>すべての記事</span></a></li><li data-astro-cid-qrqbqkl6><details open data-astro-cid-qrqbqkl6><summary data-astro-cid-qrqbqkl6><span class="group-label" data-astro-cid-qrqbqkl6><span class="large" data-astro-cid-qrqbqkl6>最近の記事</span></span><svg class="caret" data-astro-cid-qrqbqkl6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-oes5ls37><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-qrqbqkl6><li data-astro-cid-qrqbqkl6><a href="/scratchpad/blog/crypto/" aria-current="page" data-astro-cid-qrqbqkl6><span data-astro-cid-qrqbqkl6>共通鍵暗号方式</span></a></li></ul></details></li><li data-astro-cid-qrqbqkl6><details open data-astro-cid-qrqbqkl6><summary data-astro-cid-qrqbqkl6><span class="group-label" data-astro-cid-qrqbqkl6><span class="large" data-astro-cid-qrqbqkl6>タグ</span></span><svg class="caret" data-astro-cid-qrqbqkl6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-oes5ls37><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-qrqbqkl6><li data-astro-cid-qrqbqkl6><a href="/scratchpad/blog/tags/math/" data-astro-cid-qrqbqkl6><span data-astro-cid-qrqbqkl6>math (1)</span></a></li></ul></details></li><li data-astro-cid-qrqbqkl6><a href="/scratchpad/blog/rss.xml" class="large" data-astro-cid-qrqbqkl6><span data-astro-cid-qrqbqkl6>RSS</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-sjkq6mdn><div class="social-icons" data-astro-cid-sjkq6mdn><a href="https://github.com/withastro/starlight" rel="me" class="sl-flex" data-astro-cid-trc47mnf><span class="sr-only" data-astro-cid-trc47mnf>GitHub</span><svg data-astro-cid-trc47mnf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://krollo966.github.io/scratchpad/scratchpad/blog/rss.xml" rel="me" class="sl-flex" data-astro-cid-trc47mnf><span class="sr-only" data-astro-cid-trc47mnf>RSS</span><svg data-astro-cid-trc47mnf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M2.88 16.88a3 3 0 0 0 0 4.24 3 3 0 0 0 4.24 0 3 3 0 0 0-4.24-4.24Zm2.83 2.83a1 1 0 0 1-1.42-1.42 1 1 0 0 1 1.42 0 1 1 0 0 1 0 1.42ZM5 12a1 1 0 0 0 0 2 5 5 0 0 1 5 5 1 1 0 0 0 2 0 7 7 0 0 0-7-7Zm0-4a1 1 0 0 0 0 2 9 9 0 0 1 9 9 1 1 0 0 0 2 0 11.08 11.08 0 0 0-3.22-7.78A11.08 11.08 0 0 0 5 8Zm10.61.39A15.11 15.11 0 0 0 5 4a1 1 0 0 0 0 2 13 13 0 0 1 13 13 1 1 0 0 0 2 0 15.11 15.11 0 0 0-4.39-10.61Z"/></svg></a></div><div class="sl-blog-header-links" data-astro-cid-6zjlwd3k><a class="sl-blog-header-link" href="/scratchpad/blog/" data-astro-cid-6zjlwd3k>ブログ</a></div><starlight-theme-select data-astro-cid-rcmgilda="true"><label style="--sl-select-width: 6.25em" data-astro-cid-vdshmprh><span class="sr-only" data-astro-cid-vdshmprh>テーマの選択</span><span class="icon label-icon" data-astro-cid-vdshmprh><svg class="sl-theme-icon-dark" data-astro-cid-rcmgilda="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-rcmgilda="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-rcmgilda="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-vdshmprh><option value="dark" data-astro-cid-vdshmprh>ダーク</option><option value="light" data-astro-cid-vdshmprh>ライト</option><option value="auto" selected data-astro-cid-vdshmprh>自動</option></select><svg class="icon caret" data-astro-cid-vdshmprh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-oes5ls37><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-rnkuqvw4><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-zvdb57cn><aside class="right-sidebar-container print:hidden" data-astro-cid-zvdb57cn><div class="right-sidebar" data-astro-cid-zvdb57cn><div class="lg:sl-hidden" data-astro-cid-nul63bcc><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-kmx7jxt2="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-kmx7jxt2><details id="starlight__mobile-toc" data-astro-cid-kmx7jxt2><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-kmx7jxt2><span class="toggle sl-flex" data-astro-cid-kmx7jxt2>目次<svg class="caret" data-astro-cid-kmx7jxt2="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-oes5ls37><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-kmx7jxt2></span></summary><div class="dropdown" data-astro-cid-kmx7jxt2><ul class="isMobile" style="--depth: 0;" data-astro-cid-w6vfw4bh><li style="--depth: 0;" data-astro-cid-w6vfw4bh><a href="#_top" style="--depth: 0;" data-astro-cid-w6vfw4bh><span style="--depth: 0;" data-astro-cid-w6vfw4bh>概要</span></a></li><li style="--depth: 0;" data-astro-cid-w6vfw4bh><a href="#共通鍵暗号方式" style="--depth: 0;" data-astro-cid-w6vfw4bh><span style="--depth: 0;" data-astro-cid-w6vfw4bh>共通鍵暗号方式</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-w6vfw4bh><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#符号化" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>符号化</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#秘密鍵の生成" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>秘密鍵の生成</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#xor演算" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>XOR演算</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#共通鍵暗号方式の問題点最初の鍵をどう共有するか" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>共通鍵暗号方式の問題点：最初の鍵をどう共有するか</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#送信から復号まで" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>送信から復号まで</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/scratchpad/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-nul63bcc><div class="sl-container" data-astro-cid-nul63bcc><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">目次</h2><ul style="--depth: 0;" data-astro-cid-w6vfw4bh><li style="--depth: 0;" data-astro-cid-w6vfw4bh><a href="#_top" style="--depth: 0;" data-astro-cid-w6vfw4bh><span style="--depth: 0;" data-astro-cid-w6vfw4bh>概要</span></a></li><li style="--depth: 0;" data-astro-cid-w6vfw4bh><a href="#共通鍵暗号方式" style="--depth: 0;" data-astro-cid-w6vfw4bh><span style="--depth: 0;" data-astro-cid-w6vfw4bh>共通鍵暗号方式</span></a><ul style="--depth: 1;" data-astro-cid-w6vfw4bh><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#符号化" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>符号化</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#秘密鍵の生成" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>秘密鍵の生成</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#xor演算" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>XOR演算</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#共通鍵暗号方式の問題点最初の鍵をどう共有するか" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>共通鍵暗号方式の問題点：最初の鍵をどう共有するか</span></a></li><li style="--depth: 1;" data-astro-cid-w6vfw4bh><a href="#送信から復号まで" style="--depth: 1;" data-astro-cid-w6vfw4bh><span style="--depth: 1;" data-astro-cid-w6vfw4bh>送信から復号まで</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/scratchpad/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-zvdb57cn><main data-pagefind-body lang="ja" dir="ltr" data-astro-cid-aigyjtjr><div class="content-panel" data-astro-cid-hiwm4zlh><div class="sl-container" data-astro-cid-hiwm4zlh><h1 id="_top" data-astro-cid-mhi56aiu>共通鍵暗号方式</h1></div></div><div class="content-panel" data-astro-cid-hiwm4zlh><div class="sl-container" data-astro-cid-hiwm4zlh><div class="sl-markdown-content"><div class="sl-blog-metadata not-content" data-astro-cid-4p2oauod><div class="sl-blog-metadata-items" data-astro-cid-4p2oauod><time class="sl-blog-metadata-date" datetime="2026-12-15T00:00:00.000Z" data-astro-cid-4p2oauod>2026/12/15</time></div></div><p>AliceがBobに”Hello, World!”というメッセージを送る。
+このとき、メッセージが誰かに盗み見られても内容がわからないようにしたい。
+そのために、メッセージを暗号化して送信し、受信者だけが復号できるようにする。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="共通鍵暗号方式">共通鍵暗号方式</h2><a class="sl-anchor-link" href="#共通鍵暗号方式"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “共通鍵暗号方式”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="符号化">符号化</h3><a class="sl-anchor-link" href="#符号化"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “符号化”</span></a></div>
+<p>メッセージを<strong>平文</strong>という。コンピューターで通信・処理する際にはバイト列として扱うことがほとんどなので、平文をバイト列に変換（<strong>符号化</strong>）する。バイトは、2進数や16進数で表される。</p>
+<p>平文を符号化するときに使われる規格（文字と数字の対応；<strong>文字コード</strong>）としてUTF-8を使う。
+平文の”Hello, World!”をバイト列にすると以下の表のようになる：</p>
+<table>
+<thead>
+<tr>
+<th>文字</th>
+<th>H</th>
+<th>e</th>
+<th>l</th>
+<th>l</th>
+<th>o</th>
+<th>,</th>
+<th></th>
+<th>W</th>
+<th>o</th>
+<th>r</th>
+<th>l</th>
+<th>d</th>
+<th>!</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16進数</td>
+<td>48</td>
+<td>65</td>
+<td>6C</td>
+<td>6C</td>
+<td>6F</td>
+<td>2C</td>
+<td>20</td>
+<td>57</td>
+<td>6F</td>
+<td>72</td>
+<td>6C</td>
+<td>64</td>
+<td>21</td>
+</tr>
+<tr>
+<td>2進数</td>
+<td>01001000</td>
+<td>01100101</td>
+<td>01101100</td>
+<td>01101100</td>
+<td>01101111</td>
+<td>00101100</td>
+<td>00100000</td>
+<td>01010111</td>
+<td>01101111</td>
+<td>01110010</td>
+<td>01101100</td>
+<td>01100100</td>
+<td>00100001</td>
+</tr>
+</tbody>
+</table>
+<p>これで、平文を13バイトのバイト列にすることができた。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="秘密鍵の生成">秘密鍵の生成</h3><a class="sl-anchor-link" href="#秘密鍵の生成"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “秘密鍵の生成”</span></a></div>
+<p>このバイト列をそのまま送信すると、盗聴者に盗み見られてしまう恐れがあるので、受信者にだけ復元可能な形に変換したい。</p>
+<p>そこで、送信者と受信者だけが知っている秘密のバイト列（<strong>秘密鍵</strong>）を用意する。平文が13バイトなので、秘密鍵も13バイト用意する。</p>
+<p>この秘密鍵と平文の対応するバイトをXOR演算すると、<strong>暗号文</strong>が得られる。各バイトは16進数で示す。</p>
+<table>
+<thead>
+<tr>
+<th>バイト位置</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文字</td>
+<td>H</td>
+<td>e</td>
+<td>l</td>
+<td>l</td>
+<td>o</td>
+<td>,</td>
+<td>空白</td>
+<td>W</td>
+<td>o</td>
+<td>r</td>
+<td>l</td>
+<td>d</td>
+<td>!</td>
+</tr>
+<tr>
+<td>平文</td>
+<td>48</td>
+<td>65</td>
+<td>6C</td>
+<td>6C</td>
+<td>6F</td>
+<td>2C</td>
+<td>20</td>
+<td>57</td>
+<td>6F</td>
+<td>72</td>
+<td>6C</td>
+<td>64</td>
+<td>21</td>
+</tr>
+<tr>
+<td>秘密鍵の例</td>
+<td>A6</td>
+<td>3C</td>
+<td>F1</td>
+<td>09</td>
+<td>7D</td>
+<td>E2</td>
+<td>54</td>
+<td>8B</td>
+<td>C6</td>
+<td>11</td>
+<td>90</td>
+<td>2F</td>
+<td>DA</td>
+</tr>
+<tr>
+<td>暗号文（XORの結果）</td>
+<td>EE</td>
+<td>59</td>
+<td>9D</td>
+<td>65</td>
+<td>12</td>
+<td>CE</td>
+<td>74</td>
+<td>DC</td>
+<td>A9</td>
+<td>63</td>
+<td>FC</td>
+<td>4B</td>
+<td>FB</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="xor演算">XOR演算</h3><a class="sl-anchor-link" href="#xor演算"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “XOR演算”</span></a></div>
+<p>XOR（排他的論理和）は、2つのビットが同じなら <code dir="auto">0</code>、異なれば <code dir="auto">1</code> を返す演算だ。バイト（16進数）どうしのXOR演算では、対応する2進数の各桁にXOR演算を適用する。</p>
+<p>表の1バイト目では、<code dir="auto">H</code> のASCIIコード <code dir="auto">48</code> と秘密鍵の先頭の値 <code dir="auto">A6</code> をXORする。2進数で並べると次のようになる。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2進数</th>
+<th>16進数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平文</td>
+<td><code dir="auto">01001000</code></td>
+<td><code dir="auto">48</code></td>
+</tr>
+<tr>
+<td>秘密鍵</td>
+<td><code dir="auto">10100110</code></td>
+<td><code dir="auto">A6</code></td>
+</tr>
+<tr>
+<td>XOR演算の結果</td>
+<td><code dir="auto">11101110</code></td>
+<td><code dir="auto">EE</code></td>
+</tr>
+</tbody>
+</table>
+<p>鍵のビットが <code dir="auto">0</code> の桁はそのままで、<code dir="auto">1</code> の桁は反転する。同じ鍵でもう一度XORすると、反転した桁がもう一度反転して元に戻る。この例では、暗号文の <code dir="auto">EE</code> と鍵の <code dir="auto">A6</code> をXORすると、平文の <code dir="auto">48</code> が得られる。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="共通鍵暗号方式の問題点最初の鍵をどう共有するか">共通鍵暗号方式の問題点：最初の鍵をどう共有するか</h3><a class="sl-anchor-link" href="#共通鍵暗号方式の問題点最初の鍵をどう共有するか"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “共通鍵暗号方式の問題点：最初の鍵をどう共有するか”</span></a></div>
+<p>下の図では、AliceとBobはすでに同じ秘密鍵を持っている。では、二人は最初の鍵をどうやって共有するのだろうか。</p>
+<p>Aliceが鍵をそのまま送ると、鍵と暗号文の両方を見た人も、Bobと同じようにメッセージを元に戻せる。そこで鍵も共通鍵暗号で送ろうとすると、今度は、その鍵を暗号化するための鍵を二人が先に持っている必要がある。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="送信から復号まで">送信から復号まで</h3><a class="sl-anchor-link" href="#送信から復号まで"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “送信から復号まで”</span></a></div>
+<pre class="mermaid">sequenceDiagram
+    accTitle: 共通鍵でメッセージを送る流れ
+    accDescr: Aliceが鍵 K で暗号化したメッセージを送り、Bobが同じ鍵で復号する。
+    participant A as Alice
+    participant B as Bob
+
+    Note over A,B: 同じ鍵 K を共有済み
+    A->>A: Hello, World! を符号化
+    A->>A: 鍵 K で暗号化（XOR）
+    A->>B: 暗号文を送る
+    B->>B: 鍵 K で復号（XOR）
+    B->>B: Hello, World! に戻す</pre><div class="sl-blog-post-footer" data-astro-cid-y6k7vgny><div class="sl-blog-tags" data-astro-cid-2ebplyai><b class="sl-blog-tags-label" data-astro-cid-2ebplyai>タグ</b><ul class="sl-blog-tags-list" data-astro-cid-2ebplyai><li data-astro-cid-2ebplyai><a class="sl-blog-tag" href="/scratchpad/blog/tags/math/" data-astro-cid-2ebplyai>math</a></li></ul></div></div></div><footer class="sl-flex" data-astro-cid-qancvlim><div class="meta sl-flex" data-astro-cid-qancvlim></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-dljitwxv></div></footer></div></div></main></div></div></div></div></body></html>
